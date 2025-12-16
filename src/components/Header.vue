@@ -46,36 +46,77 @@ export default {
 </script>
 
 <template>
-    <div class="flex justify-between spacex-x-10 mt-3 h-[60px] shadow-sm items-center">
-        <img src="/assets/images/Bitmap.png" alt="Logo" class="h-[44px] w-[152px]" />
-        <div class="flex space-x-2 mr-5">
-            <img src="/assets/images/Rectangle.png" alt="Avatar" class="h-[25px] w-[25px]" />
-            <h2 class="text-[#013C61]">Hi, Aliyu</h2>
-            <div>
-                <img src="/assets/images/Icon.png" alt="Dropdown" @click="toggleDropdown"
-                    class="h-[5.56px] w-[10px] mt-3 cursor-pointer" />
-                <div v-if="showDropdown"
-                    class="absolute right-0 top-10 w-52 bg-white shadow-lg border border-gray-200 rounded-md py-2 z-50">
-                    <ul class="text-[#013C61] text-sm">
+  <div
+    class="flex justify-between items-center mt-3 h-[60px] shadow-sm 
+           px-4 md:px-10"
+  >
+    <!-- Logo -->
+    <img 
+      src="/assets/images/Bitmap.png" 
+      alt="Logo" 
+      class="h-[32px] w-[110px] md:h-[44px] md:w-[152px]"
+    />
 
-                        <li @click="wallet"
-                            class="flex items-center px-4 py-2 space-x-2 hover:bg-gray-100 cursor-pointer">
-                            <img src="/assets/images/clock.png" class="w-4 h-4" />
-                            <span class="text-[16px]">Wallet History</span>
-                        </li>
-                        <li @click="settings" class="flex items-center px-4 py-2 space-x-2 hover:bg-gray-100 cursor-pointer">
-                            <img src="/assets/images/settings copy.png" class="w-4 h-4" />
-                            <span class="text-[16px]">Settings</span>
-                        </li>
-                        <li @click="logout"
-                            class="flex items-center px-4 py-2 space-x-2 hover:bg-gray-100 cursor-pointer">
-                            <img src="/assets/images/log-out.png" class="w-4 h-4" />
-                            <span class="text-[16px]">Logout</span>
-                        </li>
+    <!-- Right Section -->
+    <div class="flex items-center space-x-2">
 
-                    </ul>
-                </div>
-            </div>
+      <!-- Avatar (hide on very small screens) -->
+      <img 
+        src="/assets/images/Rectangle.png" 
+        alt="Avatar" 
+        class="h-[25px] w-[25px] hidden sm:block"
+      />
+
+      <!-- Greeting (hide on small screens) -->
+      <h2 class="text-[#013C61] text-sm md:text-md hidden sm:block">
+        Hi, Aliyu
+      </h2>
+
+      <!-- Dropdown Trigger -->
+      <div class="relative">
+        <img 
+          src="/assets/images/Icon.png" 
+          alt="Dropdown" 
+          @click="toggleDropdown"
+          class="h-[6px] w-[10px] mt-2 cursor-pointer"
+        />
+
+        <!-- Dropdown menu -->
+        <div
+          v-if="showDropdown"
+          class="absolute right-0 top-8 w-48 bg-white shadow-lg border 
+                 border-gray-200 rounded-md py-2 z-50"
+        >
+          <ul class="text-[#013C61] text-sm">
+
+            <li 
+              @click="wallet"
+              class="flex items-center px-4 py-2 space-x-2 hover:bg-gray-100 cursor-pointer"
+            >
+              <img src="/assets/images/clock.png" class="w-4 h-4" />
+              <span class="text-[15px]">Wallet History</span>
+            </li>
+
+            <li 
+              @click="settings"
+              class="flex items-center px-4 py-2 space-x-2 hover:bg-gray-100 cursor-pointer"
+            >
+              <img src="/assets/images/settings copy.png" class="w-4 h-4" />
+              <span class="text-[15px]">Settings</span>
+            </li>
+
+            <li 
+              @click="logout"
+              class="flex items-center px-4 py-2 space-x-2 hover:bg-gray-100 cursor-pointer"
+            >
+              <img src="/assets/images/log-out.png" class="w-4 h-4" />
+              <span class="text-[15px]">Logout</span>
+            </li>
+
+          </ul>
         </div>
+      </div>
+
     </div>
+  </div>
 </template>

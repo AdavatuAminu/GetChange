@@ -14,7 +14,7 @@ export default {
 </script>
 
 <template>
-  <div class="flex flex-col items-center space-y-15 w-[60px] h-[796px] shadow-sm bg-white py-6">
+  <div class="flex flex-col items-center space-y-15 w-[60px] h-screen shadow-sm bg-white py-6">
     <!-- Dashboard -->
     <router-link
       to="/dashboard"

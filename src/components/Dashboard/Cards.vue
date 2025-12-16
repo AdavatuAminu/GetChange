@@ -5,6 +5,7 @@ import ButtonComponent from "@/components/ButtonComponent.vue";
 export default {
   name: "Cards",
   components: { Modal, ButtonComponent },
+
   data() {
     return {
       showModal: false,
@@ -16,13 +17,6 @@ export default {
   },
 
   computed: {
-    cardDetails() {
-      return {
-        cardNumber: this.cardNumber,
-        expiryDate: this.expiryDate,
-        cvv: this.cvv,
-      };
-    },
     isCardComplete() {
       return (
         this.cardNumber &&
@@ -39,12 +33,10 @@ export default {
       this.currentModal = type;
       this.showModal = true;
     },
-
     closeModal() {
       this.showModal = false;
       this.currentModal = "";
     },
-
     handleAddCard() {
       if (this.isCardComplete) {
         this.openModal("confirmCard");
@@ -57,78 +49,120 @@ export default {
 </script>
 
 <template>
-  <div class="flex items-center justify-between">
-    <h1 class="p-6 text-[26px] text-[#013C61] font-bold">Debit Cards</h1>
-    <ButtonComponent 
-      label="Add New" 
-      @click="openModal('addDebit')"
-      class="bg-[#2BDA53] w-[200px] h-[44px] text-white rounded-sm"
-    />
-  </div>
+  <!-- PAGE WRAPPER -->
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6">
 
-  <div class="p-6 w-[410px] h-[254px] bg-white rounded-sm align-center">
-    <div class="flex align-center justify-between">
-      <div class="flex space-x-8 align-center">
-        <h1 class="text-[#013C61] text-[18px]">****</h1>
-        <h1 class="text-[#013C61] text-[18px]">****</h1>
-        <h1 class="text-[#013C61] text-[18px]">****</h1>
-        <h1 class="text-[#013C61] text-[18px]">3745</h1>
-      </div>
-      <img src="/assets/images/trash-2.png" class="w-[16px] h-[18px]" />
-    </div>
-
-    <div class="flex mt-35">
-      <div>
-        <div class="flex space-x-25 w-[310px]">
-          <h1 class="text-[12px] text-[#013C61]">Card Holder</h1>
-          <h1 class="text-[12px] text-[#013C61]">Exp. Date</h1>
-        </div>
-        <div class="flex space-x-18 w-[310px]">
-          <h1 class="text-[14px] font-bold text-[#013C61]">Joshua Bakare</h1>
-          <h1 class="text-[14px] font-bold text-[#013C61]">03/22</h1>
-        </div>
-      </div>
-      <img src="/assets/images/Mastercard-logo.png" class="w-[55px] h-[43.1px]" />
-    </div>
-  </div>
-  <Modal :show="showModal" @close="closeModal">
-    <template #header>
-      <h1 
-        v-if="currentModal === 'addDebit'" 
-        class="pr-5 text-[#013C61] text-[28px] font-bold text-center"
-      >
-        Add a debit card
+    <!-- HEADER -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+      <h1 class="text-[26px] text-[#013C61] font-bold">
+        Debit Cards
       </h1>
-      <div v-if="currentModal === 'confirmCard'">
-        <h2 class="text-center text-[#013C61] text-[22px] font-bold mt-20">
-          Card Added Successfully!
-        </h2>
-      </div>
-    </template>
+      <ButtonComponent
+        label="Add New"
+        @click="openModal('addDebit')"
+        class="w-full sm:w-[200px] h-[44px] text-white rounded-sm bg-[#2BDA53]"
+      />
+    </div>
 
-    <template #body>
-      <div v-if="currentModal === 'addDebit'">
-        <div class="space-y-4 mt-4">
-          <input placeholder="Card Number" v-model="cardNumber" class="border-b border-[#E6E7EB] text-[#6A7E8A] w-full p-2" />
-          <input placeholder="Expiry Date (MM/YY)" v-model="expiryDate" class="border-b border-[#E6E7EB] text-[#6A7E8A] w-full p-2" />
-          <input placeholder="CVV" v-model="cvv" class="border-b border-[#E6E7EB] text-[#6A7E8A] w-full p-2" />
+    <!-- CARD -->
+    <div class="w-full max-w-sm mx-auto bg-white rounded-sm shadow-sm p-5">
+
+      <!-- CARD NUMBER + DELETE -->
+      <div class="flex items-center justify-between mb-6">
+        <div class="flex gap-3 text-[#013C61] text-[16px]">
+          <span>****</span>
+          <span>****</span>
+          <span>****</span>
+          <span>3745</span>
         </div>
-      </div>
-      <div v-if="currentModal === 'confirmCard'" class="flex items-center justify-center py-4">
-          <img src="/assets/images/Verify Icon.png" alt="verify">
-      </div>
-    </template>
 
-    <template #footer>
-      <div v-if="currentModal === 'addDebit'" class="flex justify-start">
-        <ButtonComponent 
-          label="Add Card"
-          class="ml-60 text-white text-[18px] w-[200px] h-[44px] bg-[#2BDA53]"
-          @click="handleAddCard"
+        <img
+          src="/assets/images/trash-2.png"
+          class="w-4 h-4 cursor-pointer"
+          @click="openModal('delete')"
         />
       </div>
 
-      <div v-if="currentModal === 'confirmCard'"></div>
-    </template>
-  </Modal>
+      <!-- CARD DETAILS -->
+      <div class="flex items-center justify-between">
+        <div>
+          <div class="flex gap-6 text-[12px] text-[#013C61] mb-1">
+            <span>Card Holder</span>
+            <span>Exp. Date</span>
+          </div>
+
+          <div class="flex gap-6 text-[14px] font-bold text-[#013C61]">
+            <span>Joshua Bakare</span>
+            <span>03/22</span>
+          </div>
+        </div>
+
+        <img
+          src="/assets/images/Mastercard-logo.png"
+          class="w-[55px] h-[43px]"
+        />
+      </div>
+    </div>
+
+    <!-- MODAL -->
+    <Modal :show="showModal" @close="closeModal">
+
+      <!-- MODAL HEADER -->
+      <template #header>
+        <h1
+          v-if="currentModal === 'addDebit'"
+          class="text-[#013C61] text-[26px] font-bold text-center"
+        >
+          Add a debit card
+        </h1>
+
+        <h2
+          v-else-if="currentModal === 'confirmCard'"
+          class="text-[#013C61] text-[22px] font-bold text-center mt-10"
+        >
+          Card Added Successfully!
+        </h2>
+      </template>
+
+      <!-- MODAL BODY -->
+      <template #body>
+        <div v-if="currentModal === 'addDebit'" class="space-y-4 mt-4">
+          <input
+            v-model="cardNumber"
+            placeholder="Card Number"
+            class="w-full border-b border-[#E6E7EB] p-2 text-[#6A7E8A]"
+          />
+          <input
+            v-model="expiryDate"
+            placeholder="Expiry Date (MM/YY)"
+            class="w-full border-b border-[#E6E7EB] p-2 text-[#6A7E8A]"
+          />
+          <input
+            v-model="cvv"
+            placeholder="CVV"
+            class="w-full border-b border-[#E6E7EB] p-2 text-[#6A7E8A]"
+          />
+        </div>
+
+        <div
+          v-else-if="currentModal === 'confirmCard'"
+          class="flex justify-center py-6"
+        >
+          <img src="/assets/images/Verify Icon.png" alt="verify" />
+        </div>
+      </template>
+
+      <!-- MODAL FOOTER -->
+      <template #footer>
+        <div v-if="currentModal === 'addDebit'" class="flex justify-center">
+          <ButtonComponent
+            label="Add Card"
+            class="w-[200px] h-[44px] bg-[#2BDA53] text-white text-[16px]"
+            @click="handleAddCard"
+          />
+        </div>
+      </template>
+
+    </Modal>
+  </div>
 </template>
